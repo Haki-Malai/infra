@@ -1,0 +1,25 @@
+{
+  "cv-hosting": [
+    "aws_acm_certificate.cv",
+    "aws_acm_certificate_validation.cv",
+    "aws_cloudfront_distribution.cv",
+    "aws_cloudfront_origin_access_control.cv",
+    "aws_iam_role.cv_deploy",
+    "aws_iam_role_policy.cv_deploy",
+    "aws_route53_record.cv_certificate",
+    "aws_s3_bucket.cv",
+    "aws_s3_bucket_lifecycle_configuration.cv",
+    "aws_s3_bucket_ownership_controls.cv",
+    "aws_s3_bucket_policy.cv",
+    "aws_s3_bucket_public_access_block.cv",
+    "aws_s3_bucket_server_side_encryption_configuration.cv",
+    "aws_s3_bucket_versioning.cv",
+    "github_actions_environment_variable.cv_prod",
+    "github_repository_environment.cv_prod",
+    "github_repository_environment_deployment_policy.cv_main"
+  ],
+  "cv-dns": [
+    "aws_route53_record.apex_a",
+    "aws_route53_record.apex_aaaa"
+  ]
+}
