@@ -1,7 +1,15 @@
 name: Deployment
+run-name: "[${{ inputs.target }}] Deployment"
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Terraform deployment target
+        type: choice
+        required: true
+        default: full-stack
+        options: [full-stack, cv-hosting, cv-dns]
 
 permissions:
   contents: read
@@ -82,6 +90,7 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.5.7
+          terraform_wrapper: false
 
       - name: Format
         working-directory: terraform
@@ -105,7 +114,9 @@ jobs:
 
       - name: Plan
         working-directory: terraform
-        run: terraform plan -input=false -lock-timeout=5m -out=tfplan
+        env:
+          TARGET: ${{ inputs.target }}
+        run: bash ../scripts/plan-target.sh "$TARGET"
 
       - name: Save private plan for review
         id: saved-plan
@@ -116,7 +127,9 @@ jobs:
           jq -n --arg commit "$GITHUB_SHA" --arg planSha256 "$plan_digest" \
             '{commit:$commit,planSha256:$planSha256}' > plan-metadata.json
           find .terraform -maxdepth 1 -type f -name '*.zip' -print | LC_ALL=C sort > plan-archives.txt
-          test -s plan-archives.txt
+          if [[ "${{ inputs.target == 'full-stack' }}" == true ]]; then
+            test -s plan-archives.txt
+          fi
           { printf 'tfplan\nplan-metadata.json\n'; cat plan-archives.txt; } > plan-bundle-files.txt
           tar --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 --numeric-owner \
             -czf reviewed-plan.tar.gz -T plan-bundle-files.txt
