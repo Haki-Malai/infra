@@ -7,16 +7,32 @@ resource "aws_route53_record" "apex_a" {
   zone_id = data.aws_route53_zone.primary.zone_id
   name    = var.domain_name
   type    = "A"
-  ttl     = 300
-  records = local.github_pages_apex_ipv4
+  ttl     = var.cv_cloudfront_cutover ? null : 300
+  records = var.cv_cloudfront_cutover ? null : local.github_pages_apex_ipv4
+  dynamic "alias" {
+    for_each = var.cv_cloudfront_cutover ? [true] : []
+    content {
+      name                   = aws_cloudfront_distribution.cv.domain_name
+      zone_id                = aws_cloudfront_distribution.cv.hosted_zone_id
+      evaluate_target_health = false
+    }
+  }
 }
 
 resource "aws_route53_record" "apex_aaaa" {
   zone_id = data.aws_route53_zone.primary.zone_id
   name    = var.domain_name
   type    = "AAAA"
-  ttl     = 300
-  records = local.github_pages_apex_ipv6
+  ttl     = var.cv_cloudfront_cutover ? null : 300
+  records = var.cv_cloudfront_cutover ? null : local.github_pages_apex_ipv6
+  dynamic "alias" {
+    for_each = var.cv_cloudfront_cutover ? [true] : []
+    content {
+      name                   = aws_cloudfront_distribution.cv.domain_name
+      zone_id                = aws_cloudfront_distribution.cv.hosted_zone_id
+      evaluate_target_health = false
+    }
+  }
 }
 
 resource "aws_route53_record" "qr_a" {

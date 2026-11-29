@@ -14,6 +14,7 @@ changes into the individual site repos.
 ## Managed Resources
 
 - Route 53 records for `hakimalai.com`, `qr.hakimalai.com`, `packetloss.hakimalai.com`, and `dev.packetloss.hakimalai.com`.
+- Production CV hosting in private S3 behind CloudFront, with an apex certificate, GitHub OIDC deployment role, and `prod` environment restricted to `main`.
 - PACKETLOSS dev/prod S3 and CloudFront hosting plus fixed-capacity Cognito, DynamoDB, Lambda, HTTP API, HTTPS, alarms, and GitHub OIDC deployment roles.
 - PACKETLOSS GitHub environments, branch restrictions, and per-stage deployment/build variables.
 - A $5 monthly AWS budget with $2.50/$5 actual-spend alerts and a $5 forecast alert.
@@ -64,5 +65,6 @@ state.
 - [Operations](docs/runbook.md)
 - [Security notes](docs/security.md)
 - [GitHub Pages DNS model](docs/github-pages.md)
+- [CV publishing, DNS cutover, and rollback](docs/cv.md)
 - [PACKETLOSS deployment and budget](docs/packetloss.md)
 - [Private multiplayer lifecycle](docs/game-server.md)
